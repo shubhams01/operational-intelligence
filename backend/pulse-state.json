@@ -1,0 +1,138 @@
+{
+  "thresholds": {
+    "errorRatePct": 1,
+    "latencyMs": 500,
+    "trafficMultiplier": 1.8
+  },
+  "incidents": [
+    {
+      "id": "80b30e28-64b2-4e13-93d2-064c7b306a89",
+      "title": "Latency deterioration: search",
+      "service": "search",
+      "severity": "medium",
+      "description": "Created from Pulse alert center",
+      "sourceAlertId": null,
+      "status": "open",
+      "createdAt": "2026-12-01T06:27:57.337Z",
+      "updatedAt": "2026-12-01T06:28:07.498Z",
+      "events": [
+        {
+          "status": "open",
+          "at": "2026-12-01T06:27:57.337Z",
+          "note": "Incident created"
+        },
+        {
+          "status": "acknowledged",
+          "at": "2026-12-01T06:28:03.892Z",
+          "note": "Status changed to acknowledged"
+        },
+        {
+          "status": "resolved",
+          "at": "2026-12-01T06:28:05.493Z",
+          "note": "Status changed to resolved"
+        },
+        {
+          "status": "open",
+          "at": "2026-12-01T06:28:07.498Z",
+          "note": "Status changed to open"
+        }
+      ]
+    }
+  ],
+  "alertHistory": [
+    {
+      "id": "errors-search-2026-10-22",
+      "date": "2026-10-22",
+      "service": "search",
+      "type": "error_rate",
+      "severity": "medium",
+      "title": "Error rate increased",
+      "detail": "1.21% today vs 0.64% recent average.",
+      "action": "reviewed",
+      "recordedAt": "2026-12-01T06:27:43.450Z"
+    },
+    {
+      "id": "latency-search-2026-10-23",
+      "date": "2026-10-23",
+      "service": "search",
+      "type": "latency",
+      "severity": "high",
+      "title": "Latency deterioration",
+      "detail": "p95 is 598 ms vs 282 ms recent average.",
+      "action": "reviewed",
+      "recordedAt": "2026-12-01T06:27:40.472Z"
+    },
+    {
+      "id": "latency-search-2026-10-29",
+      "date": "2026-10-29",
+      "service": "search",
+      "type": "latency",
+      "severity": "high",
+      "title": "Latency deterioration",
+      "detail": "p95 is 1252 ms vs 827 ms recent average.",
+      "action": "reviewed",
+      "recordedAt": "2026-12-01T06:27:34.399Z"
+    },
+    {
+      "id": "errors-search-2026-10-29",
+      "date": "2026-10-29",
+      "service": "search",
+      "type": "error_rate",
+      "severity": "high",
+      "title": "Error rate increased",
+      "detail": "3.58% today vs 1.90% recent average.",
+      "action": "reviewed",
+      "recordedAt": "2026-12-01T06:27:32.688Z"
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "web-gateway",
+      "to": "auth-api",
+      "label": "Authentication",
+      "confidence": "user-configured"
+    },
+    {
+      "from": "web-gateway",
+      "to": "payments-api",
+      "label": "Payments",
+      "confidence": "user-configured"
+    },
+    {
+      "from": "web-gateway",
+      "to": "search",
+      "label": "Search",
+      "confidence": "user-configured"
+    },
+    {
+      "from": "payments-api",
+      "to": "ledger",
+      "label": "Ledger posting",
+      "confidence": "user-configured"
+    },
+    {
+      "from": "web-gateway",
+      "to": "media-resize",
+      "label": "Media",
+      "confidence": "user-configured"
+    },
+    {
+      "from": "web-gateway",
+      "to": "reports",
+      "label": "Reporting",
+      "confidence": "user-configured"
+    },
+    {
+      "from": "web-gateway",
+      "to": "notifications",
+      "label": "Notifications",
+      "confidence": "user-configured"
+    },
+    {
+      "from": "ledger",
+      "to": "auth-api",
+      "label": "Calls",
+      "confidence": "user-configured"
+    }
+  ]
+}
